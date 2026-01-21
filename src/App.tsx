@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { useAuth } from './hooks/useAuth';
 import { HabitGrid } from './components/HabitGrid';
 import { Auth } from './components/Auth';
+import { SettingsModal } from './components/SettingsModal';
 
 function App() {
   const { user, loading, signOut } = useAuth();
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   if (loading) {
     return (
@@ -25,6 +28,12 @@ function App() {
           <div className="flex items-center gap-4">
             <span className="text-sm text-gray-600">{user.email}</span>
             <button
+              onClick={() => setSettingsOpen(true)}
+              className="text-sm text-gray-500 hover:text-gray-700"
+            >
+              Settings
+            </button>
+            <button
               onClick={signOut}
               className="text-sm text-gray-500 hover:text-gray-700"
             >
@@ -36,6 +45,7 @@ function App() {
       <main className="px-4 py-6">
         <HabitGrid />
       </main>
+      <SettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }
